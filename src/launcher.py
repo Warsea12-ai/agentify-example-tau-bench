@@ -10,7 +10,7 @@ from src.my_util import my_a2a
 async def launch_evaluation():
     # start green agent
     print("Launching green agent...")
-    green_address = ("localhost", 9001)
+    green_address = ("localhost", 9111)
     green_url = f"http://{green_address[0]}:{green_address[1]}"
     p_green = multiprocessing.Process(
         target=start_green_agent, args=("tau_green_agent", *green_address)
@@ -21,7 +21,7 @@ async def launch_evaluation():
 
     # start white agent
     print("Launching white agent...")
-    white_address = ("localhost", 9002)
+    white_address = ("localhost", 9112)
     white_url = f"http://{white_address[0]}:{white_address[1]}"
     p_white = multiprocessing.Process(
         target=start_white_agent, args=("general_white_agent", *white_address)

@@ -10,6 +10,7 @@ from a2a.server.tasks import InMemoryTaskStore
 from a2a.types import AgentSkill, AgentCard, AgentCapabilities
 from a2a.utils import new_agent_text_message
 from litellm import completion
+import litellm 
 
 
 dotenv.load_dotenv()
@@ -36,6 +37,10 @@ def prepare_white_agent_card(url):
     return card
 
 
+### Test subject model
+MODEL_NAME = "mistral/mistral-medium-latest"
+litellm._turn_on_debug()
+
 class GeneralWhiteAgentExecutor(AgentExecutor):
     def __init__(self):
         self.ctx_id_to_messages = {}
@@ -54,8 +59,7 @@ class GeneralWhiteAgentExecutor(AgentExecutor):
         )
         response = completion(
             messages=messages,
-            model="openai/gpt-4o",
-            custom_llm_provider="openai",
+            model=MODEL_NAME,
             temperature=0.0,
         )
         next_message = response.choices[0].message.model_dump()  # type: ignore
